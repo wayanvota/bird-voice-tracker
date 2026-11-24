@@ -10,3 +10,5 @@ November 24, 2026.
 No independently labeled individual-bird evaluation or personal phone recording has been supplied. The individual matcher remains experimental. Hosted production smoke results are recorded in the deployment notes after release.
 
 The continuous integration workflow runs local tests and the hosted isolation script on Python 3.12. Full real-model tests require the public BirdNET model download; test fixtures used for account isolation are explicitly synthetic.
+
+Production checks passed at https://wayan.com/bird-tracker/ on November 24, 2026: HTTPS, scoped secure cookies, registration, real BirdNET inference on Linux, private audio playback, cross-account read/delete/export rejection, cross-origin mutation rejection, recording deletion, and logout revocation. Temporary QA accounts were removed after testing. Desktop browser rendering also passed.
