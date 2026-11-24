@@ -1,0 +1,14 @@
+.venv/
+data/
+__pycache__/
+.pytest_cache/
+*.log
+.DS_Store
+.env
+.env.*
+*.sqlite3*
+SESSION.md
+PRD*.md
+verification/
+examples/observed-analysis.json
+examples/real-audio-check.json

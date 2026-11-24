@@ -1,0 +1,8 @@
+# BEGIN Bird Voice Tracker
+# Dedicated loopback service; keep above WordPress rules and below HTTPS redirects.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^bird-tracker$ /bird-tracker/ [R=302,L]
+RewriteRule ^bird-tracker/(.*)$ http://127.0.0.1:8767/$1 [P,L]
+</IfModule>
+# END Bird Voice Tracker

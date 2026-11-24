@@ -1,0 +1,44 @@
+[Unit]
+Description=Bird Voice Tracker private collections web app
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=birdtracker
+Group=birdtracker
+WorkingDirectory=/opt/bird-voice-tracker/current
+Environment=BIRD_TRACKER_HOSTED=1
+Environment=BIRD_TRACKER_DATA=/var/lib/bird-voice-tracker
+Environment=BIRDNET_APP_DATA=/var/cache/bird-voice-tracker
+Environment=BIRD_TRACKER_ORIGIN=https://wayan.com
+Environment=BIRD_TRACKER_HOSTS=wayan.com,127.0.0.1,localhost
+Environment=BIRD_TRACKER_COOKIE_PATH=/bird-tracker
+Environment=BIRD_TRACKER_SECURE_COOKIE=1
+Environment=BIRD_TRACKER_PRELOAD=1
+Environment=BIRD_TRACKER_MAX_UPLOAD_MB=100
+Environment=BIRD_TRACKER_USER_STORAGE_MB=500
+Environment=BIRD_TRACKER_TOTAL_STORAGE_MB=10000
+Environment=OMP_NUM_THREADS=1
+Environment=OPENBLAS_NUM_THREADS=1
+Environment=TF_NUM_INTRAOP_THREADS=1
+Environment=TF_NUM_INTEROP_THREADS=1
+ExecStart=/opt/bird-voice-tracker/venv/bin/python -m uvicorn app:app --host 127.0.0.1 --port 8767 --workers 1 --proxy-headers --forwarded-allow-ips=127.0.0.1 --no-access-log
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=300
+TimeoutStopSec=30
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/bird-voice-tracker /var/cache/bird-voice-tracker
+MemoryMax=1200M
+CPUQuota=100%
+TasksMax=64
+Nice=10
+
+[Install]
+WantedBy=multi-user.target
