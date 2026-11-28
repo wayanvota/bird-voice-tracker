@@ -65,7 +65,7 @@ The application is a FastAPI service, SQLite database, Python worker, and static
 Bird Voice Tracker application code is released under the [MIT License](LICENSE), copyright 2026 Wayan Vota. Third-party dependencies, example assets, and model weights retain their own licenses. The application license does not relicense BirdNET model weights.
 
 - [BirdNET Python library](https://github.com/birdnet-team/birdnet): MIT-licensed library. Species model and example sources listed in `examples/SOURCES.md`.
-- [BirdNET 2.4 model release](https://zenodo.org/records/15050749): consult model terms before redistribution or commercial use. This personal local build downloads rather than bundles model weights.
+- [BirdNET 2.4 model release](https://zenodo.org/records/15050749), by Stefan Kahl, Connor Wood, and Holger Klinck: licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The app downloads and uses the weights without modifying them. Noncommercial use requires attribution; commercial use needs separate permission. Downloading weights separately does not remove these restrictions.
 - [Individual acoustic recognition study](https://www.nature.com/articles/s41592-026-03303-7): motivation, not the implemented identity model. The ovenbird-specific network is not used in this version.
 
 See [TESTING.md](TESTING.md) for the verification record and remaining limitations.
