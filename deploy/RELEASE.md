@@ -1,7 +1,9 @@
 # Production release: November 24, 2026
 
 App: https://wayan.com/bird-tracker/
-Repository: https://github.com/wayanvota/bird-voice-tracker (private)
+Repository: https://github.com/wayanvota/bird-voice-tracker
+
+Repository visibility changed from private to public on November 27, 2026, with an MIT license for application code. Hosted user collections remain private.
 Initial application commit: 5f178a0
 
 Hosted on the existing wayan.com server, under a dedicated non-login service account. No Render subscription or OpenAI API key was created. BirdNET inference runs on the server.
